@@ -1,0 +1,3035 @@
+local v1
+local v2
+local v3
+local v4
+local v5
+local v6
+local v7
+getgenv().key = "Xana"
+local v8
+
+pcall(function()
+    v8 = loadstring(game:HttpGet("https://raw.githubusercontent.com/BlizTBr/scripts/main/Orion%20X"))()
+end)
+
+if not v8 then
+    pcall(function()
+        local v9 = loadstring(game:HttpGet("https://raw.githubusercontent.com/jadpy/suki/refs/heads/main/orion"))()
+        v8 = v9
+    end)
+end
+
+v1 = game:GetService("Players")
+local v10 = v1
+local v11 = game:GetService("Debris")
+local v12 = game:GetService("Workspace")
+v3 = game:GetService("Lighting")
+v2 = game:GetService("TweenService")
+local v13 = v2
+v7 = game:GetService("UserInputService")
+v5 = game:GetService("ReplicatedStorage")
+local v14 = v5
+v6 = game:GetService("ReplicatedFirst")
+v4 = game:GetService("ContextActionService")
+local v15 = v4
+local v16 = game:GetService("RunService")
+
+game:GetService("VirtualUser")
+
+local v17 = game:GetService("HttpService")
+local v18 = game:GetService("TextChatService")
+local v19 = game:GetService("StarterGui")
+local v20 = v10.LocalPlayer
+local v21 = v20:WaitForChild("PlayerGui")
+
+local function v22(v23, v24, v25)
+    local v26 = v25
+    v26 = v25 or 5
+
+    if v8 and v8.MakeNotification then
+        pcall(function()
+            v8:MakeNotification({Name = tostring(v23), Content = tostring(v24), Image = "rbxassetid://16570630989", Time = v26})
+        end)
+    else
+        pcall(function()
+            v19:SetCore("SendNotification", {Title = tostring(v23), Text = tostring(v24), Duration = v26})
+        end)
+    end
+end
+
+local v27 = v14:WaitForChild("CharacterEvents")
+
+v12:WaitForChild(v20.Name .. "SpawnedInToys")
+v20:WaitForChild("InPlot")
+v20:WaitForChild("ToysLimitCap")
+
+local v28 = v20:WaitForChild("IsHeld")
+local v29 = v20:WaitForChild("PlayerScripts")
+local v30 = v14:WaitForChild("MenuToys"):WaitForChild("SpawnToyRemoteFunction")
+
+v14:WaitForChild("MenuToys"):WaitForChild("DestroyToy")
+v14:WaitForChild("MenuToys"):WaitForChild("BuyToyRemoteFunction")
+v14:WaitForChild("BombEvents")
+
+local v31 = v6.Typing.Type
+local v32 = v6.ThrowPlayers.Flail
+local v33 = v14:WaitForChild("GrabEvents")
+local v34 = v33:WaitForChild("CreateGrabLine")
+local v35 = v33:WaitForChild("DestroyGrabLine")
+local v36 = v33:WaitForChild("SetNetworkOwner")
+local v37 = v27:WaitForChild("RagdollRemote")
+local v38 = v27:WaitForChild("Struggle")
+local v39 = v14:WaitForChild("DataEvents"):WaitForChild("UpdateLineColorsEvent")
+
+v29:WaitForChild("CharacterAndBeamMove")
+
+local v40 = v14:FindFirstChild("DefaultChatSystemChatEvents")
+local v41
+
+if v40 then
+    v41 = v40:FindFirstChild("SayMessageRequest")
+end
+
+local function v42(v43)
+    if v41 then
+        pcall(function()
+            v41:FireServer(v43, "All")
+        end)
+    else
+        pcall(function()
+            if v18.ChatInputBarConfiguration and v18.ChatInputBarConfiguration.TargetTextChannel then
+                v18.ChatInputBarConfiguration.TargetTextChannel:SendAsync(v43)
+            else
+                v20:Chat(v43)
+            end
+        end)
+    end
+end
+
+local function v44()
+    local v45 = v20.Character
+    local v46 = not v45 or not v45.CamPart
+
+    if v46 then
+        return 
+    end
+
+    local v47 = {v12:FindPartOnRayWithIgnoreList(Ray.new(v45.CamPart.Position, v45.CamPart.CFrame.lookVector * 5000), {v45})}
+    v46 = v47[1]
+    local v48 = v47[2]
+
+    if v46 then
+        local v49 = v45.HumanoidRootPart
+        v49.CFrame = CFrame.new(v48.X, v48.Y + 5, v48.Z)
+    end
+end
+
+task.spawn(function()
+    task.wait(2)
+    pcall(function()
+        v42("script by ruicat_467")
+    end)
+end)
+
+local function v50(v51)
+    local v52 = typeof(v51) == "Instance"
+    local v53 = v52
+
+    if v52 then
+        v53 = v51:IsA("Player") and (v51:FindFirstChild("InPlot") and v51.InPlot.Value)
+    end
+
+    if v53 then
+        return true
+    end
+end
+
+local function v54(v55, v56)
+    local v57 = (v56 - v55).Unit
+    local v58 = v57:Cross(Vector3.new(0, 1, 0))
+    local v59 = v58:Cross(v57)
+    return CFrame.fromMatrix(v55, v58, v59)
+end
+
+coroutine.create(function()
+    while true do
+        local v60 = coroutine.yield()
+
+        if typeof(v60) == "table" then
+            pcall(function()
+                v30:InvokeServer(unpack(v60))
+            end)
+        end
+    end
+end)
+
+local function v61()
+    local v62 = v20.Character
+
+    if v62 and (v62:FindFirstChild("HumanoidRootPart") and v62:FindFirstChildOfClass("Humanoid")) then
+        return v62
+    end
+end
+
+local v63
+local v64
+
+local function v65()
+    if v64 then
+        return 
+    end
+
+    v63 = false
+    v64 = v16.Stepped:Connect(function()
+        if v63 then
+            return 
+        end
+
+        local v66 = v20.Character
+
+        if not v66 then
+            return 
+        end
+
+        for v67, v68 in ipairs(v66:GetChildren()) do
+            if v68:IsA("BasePart") and (v68.CanCollide and v68.Name ~= "HumanoidRootPart") then
+                v68.CanCollide = false
+            end
+        end
+    end)
+end
+
+v64 = nil
+
+local function v69(v70)
+    local v71 = v70 and typeof(v70) == "Instance"
+
+    if v71 then
+        v71 = v20:DistanceFromCharacter(v70.Position)
+        local v72 = v71
+        local v73 = v20.Character
+
+        if v73 and (v73:FindFirstChild("HumanoidRootPart") and v72 <= 30) then
+            v36:FireServer(v70, v54(v73.HumanoidRootPart.Position, v70.Position))
+        end
+    end
+end
+
+v63 = false
+
+local function v74(v75, v76)
+    if v75 == "おもちゃスポーン (TAB)" and v76 == Enum.UserInputState.Begin then
+        v30:InvokeServer(_G.SelectedToy, v20.Character.CamPart.CFrame, Vector3.new(0, v20.Character.CamPart.Orientation.Y, 0))
+    end
+end
+
+local function v77()
+    v63 = true
+
+    if v64 then
+        v64:Disconnect()
+        v64 = nil
+    end
+end
+
+local v78
+
+local function v79()
+    local v80 = v78()
+
+    if v80 then
+        return v80.HumanoidRootPart
+    end
+end
+
+v78 = v61
+
+local function v81(v82)
+    if v82 and (v82:FindFirstChild("PartOwner") and v82.PartOwner.Value == v20.Name) then
+        return true
+    end
+end
+
+local function v83(v84)
+    local v85 = v78()
+    local v86 = v85
+
+    if v85 then
+        v85 = typeof(v84) == "CFrame"
+    end
+
+    if v85 then
+        local v87 = v86.HumanoidRootPart
+        local v88 = v86:FindFirstChildOfClass("Humanoid")
+        v87.CFrame = v84.Rotation + v84.Position
+
+        if v88 and (v88.SeatPart == nil or tostring(v88.SeatPart.Parent) ~= "CreatureBlobman") then
+            v88.Sit = false
+        end
+    end
+end
+
+local v89
+
+local function v90(v91, v92)
+    if v91 == "テレポート(Z)" and v92 == Enum.UserInputState.Begin then
+        v89()
+    end
+end
+
+v89 = v44
+
+local function v93(v94)
+    local v95
+
+    if not v94 then
+        return 
+    end
+
+    if v81(v94) then
+        return true
+    end
+
+    v95 = v20:DistanceFromCharacter(v94.Position)
+    local v96 = v95
+    local v97 = v20.Character
+
+    if v97 and (v97:FindFirstChild("HumanoidRootPart") and v96 <= 30) then
+        v36:FireServer(v94, v54(v97.HumanoidRootPart.Position, v94.Position))
+    end
+end
+
+local v98 = v8 and v8.MakeWindow
+
+if not v98 then
+    v22("Orion 読み込み失敗", "UI を表示できません", 5)
+    return 
+end
+
+v98 = v8:MakeWindow({Name = "Ruihub private", HidePremium = true, SaveConfig = true, ConfigFolder = "FTAPConfig_Delta", IntroEnabled = false, KeyToOpenWindow = "M", FreeMouse = true})
+local v99 = v98:MakeTab({Name = "戦闘", Icon = "rbxassetid://7485051715"})
+local v100 = v98:MakeTab({Name = "防御", Icon = "rbxassetid://7734056608"})
+local v101 = v98:MakeTab({Name = "プレイヤー", Icon = "rbxassetid://7743871002"})
+local v102 = v98:MakeTab({Name = "ESP", Icon = "rbxassetid://7733774602"})
+local v103 = v98:MakeTab({Name = "カスタムライン", Icon = "rbxassetid://7734022107"})
+local v104 = v98:MakeTab({Name = "グラブオーラ", Icon = "rbxassetid://7733955740"})
+local v105 = v98:MakeTab({Name = "キーバインド", Icon = "rbxassetid://11710306232"})
+local v106 = v98:MakeTab({Name = "自動", Icon = "rbxassetid://7733916988"})
+local v107 = v98:MakeTab({Name = "翻訳チャット", Icon = "rbxassetid://6023426915"})
+local v108 = v98:MakeTab({Name = "Kick", Icon = "rbxassetid://7734058599"})
+local v109 = {{"日本語", "JA"}, {"英語", "EN"}, {"韓国語", "KO"}, {"中国語（簡体字）", "ZH"}, {"中国語（繁体字）", "ZH-TW"}, {"スペイン語", "ES"}, {"フランス語", "FR"}, {"ドイツ語", "DE"}, {"ロシア語", "RU"}, {"ポルトガル語", "PT"}, {"イタリア語", "IT"}, {"オランダ語", "NL"}, {"ポーランド語", "PL"}, {"トルコ語", "TR"}, {"アラビア語", "AR"}}
+
+local function v110(v111, v112)
+    local v113
+
+    if "1ac2dc4a-045f-42b0-8747-c62b0e012a9c:fx" == "" then
+        v22("翻訳", "APIキー未設定")
+        return nil
+    end
+
+    if v111 == "" then
+        v22("翻訳", "テキスト未入力")
+        return nil
+    end
+
+    v113 = v17:JSONEncode({text = {v111}, target_lang = v112})
+    local v114 = v113
+    v113 = syn and syn.request or (request or http_request)
+    local v115 = v113
+
+    if not v113 then
+        v22("翻訳", "HTTP不可")
+        return nil
+    end
+
+    local v116
+    pcall(function()
+        v116 = v115({Url = "https://api-free.deepl.com/v2/translate", Method = "POST", Headers = {Authorization = "DeepL-Auth-Key " .. "1ac2dc4a-045f-42b0-8747-c62b0e012a9c:fx", ["Content-Type"] = "application/json"}, Body = v114})
+    end)
+
+    if not v116 or v116.StatusCode ~= 200 then
+        v22("翻訳", "翻訳エラー")
+        return nil
+    end
+
+    v113 = v17:JSONDecode(v116.Body)
+    local v117 = v113
+
+    if v117 then
+        v113 = v117.translations and v117.translations[1]
+    end
+
+    if v113 then
+        return v117.translations[1].text
+    end
+
+    return nil
+end
+
+local v118 = ""
+local v119 = "JA"
+
+v107:AddDropdown({Name = "翻訳先言語", Options = {"日本語", "英語", "韓国語", "中国語（簡体字）", "中国語（繁体字）", "スペイン語", "フランス語", "ドイツ語", "ロシア語", "ポルトガル語", "イタリア語", "オランダ語", "ポーランド語", "トルコ語", "アラビア語"}, Default = "日本語", Callback = function(v120)
+    for v121, v122 in ipairs(v109) do
+        if v122[1] == v120 then
+            v119 = v122[2]
+            break
+        end
+    end
+end})
+v107:AddTextbox({Name = "メッセージを入力", Default = "", Callback = function(v123)
+    v118 = v123
+end})
+v107:AddButton({Name = "翻訳して送信", Callback = function()
+    if v118 == "" then
+        v22("翻訳", "入力なし")
+        return 
+    end
+
+    v22("翻訳", "翻訳中...")
+    task.spawn(function()
+        local v124 = v110(v118, v119)
+
+        if v124 then
+            v42(v124)
+            v22("翻訳", "送信: " .. v124)
+        end
+    end)
+end})
+
+local v125 = {enabled = false, targetName = "", minDistance = 25, flags = {running = false}, target = {name = nil}, connections = {}, creatingPallet = false, usePalette = true, lagRunning = false}
+
+local function v126(v127, v128)
+    local v129 = "Character"
+    local v130 = v127[v129]
+
+    if not v130 then
+        return 
+    end
+
+    v130 = v127.Character:FindFirstChild("HumanoidRootPart")
+    v129 = v130
+
+    if not v130 or not v128 then
+        return 
+    end
+
+    local v131 = v128.CFrame
+    v128.CFrame = v129.CFrame * CFrame.new(0, 0, 2)
+
+    for v132 = 1, 15 do
+        v36:FireServer(v129, v129.CFrame)
+        task.wait()
+    end
+
+    v128.CFrame = v131
+end
+
+local function v133()
+    local v134 = {}
+
+    for v135, v136 in ipairs(v10:GetPlayers()) do
+        if v136 ~= v20 then
+            v134[# v134 + 1] = v136.DisplayName .. " (@" .. v136.Name .. ")"
+        end
+    end
+
+    return v134
+end
+
+local function v137(v138)
+    for v139, v140 in ipairs(v10:GetPlayers()) do
+        if v140.DisplayName .. " (@" .. v140.Name .. ")" == v138 then
+            return v140
+        end
+    end
+end
+
+local function v141()
+    if v125.lagRunning then
+        return 
+    end
+
+    v125.lagRunning = true
+    task.spawn(function()
+        local v142
+        local v143
+
+        while v125.lagRunning do
+            v142 = v137(v125.targetName)
+            local v144 = v142
+
+            if v144 then
+                v142 = v144.Character
+            end
+
+            if v142 then
+                v142 = v144.Character:FindFirstChild("HumanoidRootPart")
+                v143 = v142
+
+                if v142 then
+                    for v145 = 1, 5 do
+                        v142 = Vector3.new(math.random(-50, 50), math.random(0, 30), math.random(-50, 50))
+                        v34:FireServer(v143, CFrame.new(v143.Position + v142))
+                    end
+                end
+            end
+
+            task.wait()
+        end
+    end)
+end
+
+local function v146()
+    local v147 = v20.Character or v20.CharacterAdded:Wait()
+    local v148 = v147:WaitForChild("HumanoidRootPart").CFrame * CFrame.new(0, 14, 20)
+    local v149 = v20.Name
+    local v150
+    v147 = (v12:FindFirstChild(v149 .. "SpawnedInToys") or v12).ChildAdded:Connect(function(v151)
+        if v151.Name == "PalletLightBrown" then
+            v150 = v151
+        end
+    end)
+    local v152 = v147
+    task.spawn(function()
+        pcall(function()
+            v30:InvokeServer("PalletLightBrown", v148, Vector3.zero)
+        end)
+    end)
+    v147 = tick()
+    v149 = v147
+
+    repeat
+        task.wait(0.05)
+        v147 = v150 or tick() - v149 > 5
+    until v147
+
+    v152:Disconnect()
+    return v150
+end
+
+local function v153(v154, v155, v156)
+    return v154:FindFirstChild(v155) or v154:WaitForChild(v155, v156 or 5)
+end
+
+local function v157(v158)
+    if v158 and v158:IsA("BasePart") then
+        v36:FireServer(v158, v158.CFrame)
+        task.wait()
+    end
+end
+
+local function v159()
+    v125.lagRunning = false
+end
+
+local function v160()
+    local v161
+    local v162 = "creatingPallet"
+
+    if v125[v162] then
+        return nil
+    end
+
+    local v163
+    v125.creatingPallet = true
+    local v164 = v146()
+    v162 = v164
+
+    if not v164 then
+        v125.creatingPallet = false
+        return nil
+    end
+
+    local v165 = "SoundPart"
+    local v166 = v153(v164, v165, 3)
+    v165 = v166
+
+    if not v166 then
+        v162:Destroy()
+        v125.creatingPallet = false
+        return nil
+    end
+
+    v163 = 0
+    local v167
+    local v168
+
+    while v163 < 10 do
+        if not v125.flags.running then
+            v162:Destroy()
+            v125.creatingPallet = false
+            return nil
+        end
+
+        v157(v165)
+        task.wait()
+
+        if v165:FindFirstChild("PartOwner") then
+            break
+        end
+
+        v163 = v163 + 1
+    end
+
+    if not v165:FindFirstChild("PartOwner") then
+        v162:Destroy()
+        v125.creatingPallet = false
+        return nil
+    end
+
+    for v169, v170 in ipairs(v162:GetDescendants()) do
+        if v170:IsA("BasePart") then
+            v170.CanCollide = false
+            v170.Transparency = 0.8
+        end
+    end
+
+    v162.Name = "RagdollPalete"
+    v161 = Instance.new("BodyVelocity")
+    v167 = Vector3.new(0, math.huge, 0)
+    v161.MaxForce = v167
+    v167 = Vector3.new(0, 900, 0)
+    v161.Velocity = v167
+    v161.Parent = v165
+    v125.creatingPallet = false
+    return v162
+end
+
+local v171 = v108:AddSection({Name = "Grab Kick"})
+local v175 = v171:AddDropdown({Name = "Target Player", Default = "", Options = v133(), Callback = function(v172)
+    v125.targetName = v172
+    local v173 = v137(v172)
+    local v174 = v125.target
+    v174.name = v173 and v173.Name or nil
+end})
+
+v171:AddToggle({Name = "Grab kick (BETA)", Default = false, Callback = function(v176)
+    v125.enabled = v176
+    v125.flags.running = v176
+
+    if v176 then
+        v141()
+    else
+        v159()
+    end
+
+    if v176 then
+        task.spawn(function()
+            local v177
+            local v178
+            local v179
+            local v180
+
+            while v125.enabled do
+                v178 = v137(v125.targetName)
+                local v181 = v178
+                local v182 = v20.Character
+                v178 = v182
+
+                if v182 then
+                    v179 = v182:FindFirstChild("HumanoidRootPart")
+                    v178 = v179
+                end
+
+                v179 = v178
+
+                if v181 and v179 then
+                    local v183 = v181.Character
+                    v178 = v183 and v183:FindFirstChild("HumanoidRootPart")
+                    local v184 = v178
+
+                    if v178 then
+                        if (v179.Position - v178.Position).Magnitude > v125.minDistance then
+                            v126(v181, v179)
+                        end
+
+                        v16.RenderStepped:Wait()
+                        v36:FireServer(v184, v184.CFrame)
+                        v35:FireServer(v184)
+                        v184.AssemblyLinearVelocity = Vector3.zero
+                        v184.AssemblyAngularVelocity = Vector3.zero
+                        local v185 = v184:FindFirstChild("ControlBP")
+                        v177 = v185
+
+                        if not v185 then
+                            v178 = Instance.new("BodyPosition")
+                            v177 = v178
+                            v178.Name = "ControlBP"
+                            v178.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+                            v178.P = 800000
+                            v178.Parent = v184
+                        end
+
+                        v177.Position = v179.Position + Vector3.new(5, 10, 5)
+                    end
+                end
+
+                task.wait()
+            end
+
+            local v186 = v137(v125.targetName)
+
+            if v186 and v186.Character then
+                v180 = v186.Character:FindFirstChild("HumanoidRootPart")
+
+                if v180 and v180:FindFirstChild("ControlBP") then
+                    v180.ControlBP:Destroy()
+                end
+            end
+        end)
+    end
+
+    if v176 then
+        local v187 = v12:FindFirstChild(v20.Name .. "SpawnedInToys")
+        local v188 = v125.connections
+        local v189
+        v188.loop = v16.RenderStepped:Connect(function()
+            local v190 = "flags"
+            local v191 = "running"
+            local v192 = not v125[v190][v191]
+            local v193 = v192
+
+            if not v192 then
+                v193 = not v125.target.name or not v125.usePalette
+            end
+
+            if v193 then
+                return 
+            end
+
+            v193 = v10:FindFirstChild(v125.target.name)
+            v192 = v193
+
+            if not v193 or not v192.Character then
+                return 
+            end
+
+            v193 = v192.Character:FindFirstChild("HumanoidRootPart")
+            local v194 = v193
+            v193 = v192.Character:FindFirstChild("Humanoid")
+            local v195 = v193
+
+            if not v194 or not v195 then
+                return 
+            end
+
+            v191 = v189
+            v193 = v191
+
+            if v191 then
+                v190 = v189:IsDescendantOf(v12)
+                v193 = v190
+            end
+
+            if v193 then
+                v193 = v189:FindFirstChild("SoundPart")
+                v191 = v193
+
+                if v193 then
+                    if not v193.FindFirstChild(v191, "PartOwner") then
+                        v189:Destroy()
+                        v189 = nil
+                    end
+                else
+                    v189:Destroy()
+                    v189 = nil
+                end
+            end
+
+            if not v125.creatingPallet and (not v189 or not v189:IsDescendantOf(v12)) then
+                v189 = v187 and v187:FindFirstChild("RagdollPalete") or v160()
+            end
+
+            if v189 and v189:FindFirstChild("SoundPart") then
+                v190 = v195:FindFirstChild("Ragdolled")
+
+                if v190 and not v190.Value then
+                    v189.SoundPart.Position = v194.Position
+                end
+            end
+        end)
+    else
+        if v125.connections.loop then
+            v125.connections.loop:Disconnect()
+            v125.connections.loop = nil
+        end
+    end
+end})
+
+local function v196(v197)
+    if v197 and v125.target.name == v197.Name then
+        v125.target.name = nil
+    end
+
+    v175:Refresh(v133(), true)
+end
+
+v10.PlayerAdded:Connect(function()
+    task.wait(0.5)
+    v196()
+end)
+v10.PlayerRemoving:Connect(v196)
+
+local v198 = false
+local v199
+
+local function v200()
+    if v198 then
+        return 
+    end
+
+    v198 = true
+    local v209 = task.spawn(function()
+        local v201
+        local v202
+        local v203
+        local v204
+
+        while v198 do
+            local v205 = v12:FindFirstChild("SpawnLocation")
+            v203 = v205
+
+            if not v205 then
+                v203 = v12:FindFirstChild("Spawn") or v20.Character and v20.Character:FindFirstChild("HumanoidRootPart")
+            end
+
+            v202 = v203
+
+            if v203 then
+                v203 = math.random(-1000000000, 1000000000)
+                local v206 = v203
+                v203 = math.random(-1000000000, 1000000000)
+
+                for v207, v208 in ipairs({CFrame.new(v206, 0, v203), CFrame.new(- v206, 0, - v203), CFrame.new(v206, 0, - v203), CFrame.new(- v206, 0, v206)}) do
+                    v34:FireServer(v202, v208)
+                end
+            end
+
+            task.wait()
+        end
+    end)
+    v199 = v209
+end
+
+local function v210()
+    v198 = false
+
+    if v199 then
+        task.cancel(v199)
+        v199 = nil
+    end
+end
+
+local v211 = v108:AddSection({Name = "Destroy Server"})
+
+v211:AddButton({Name = "Destroy Server", Callback = function()
+    task.spawn(function()
+        local v212 = v200()
+        local v213
+        task.wait(1)
+        local v214 = v20.Character
+        v212 = v214
+
+        if v214 then
+            v213 = v214:FindFirstChild("HumanoidRootPart")
+            v212 = v213
+        end
+
+        v213 = v212
+
+        if not v212 then
+            v210()
+            return 
+        end
+
+        local v215 = {}
+        local v216
+        local v217
+        local v218
+        local v219
+        local v220
+        local v221
+
+        for v222, v223 in ipairs(unpack({v10:GetPlayers()})) do
+            if v223 ~= v20 and v223.Character then
+                v219 = v223.Character:FindFirstChild("HumanoidRootPart")
+
+                if v219 then
+                    v215[# v215 + 1] = {plr = v223, hrp = v219}
+                end
+            end
+        end
+
+        if # v215 == 0 then
+            v210()
+            v212 = {}
+            v22("DestroyServer", "対象なし")
+            return unpack(v212)
+        end
+
+        local v224
+
+        for v225, v226 in ipairs(v215) do
+            v213.CFrame = v226.hrp.CFrame * CFrame.new(0, 5, 5)
+            v213.AssemblyLinearVelocity = Vector3.zero
+            task.wait(0.2)
+
+            for v227 = 1, 15 do
+                v36:FireServer(v226.hrp, v226.hrp.CFrame)
+                task.wait()
+            end
+        end
+
+        local v228 = math.pi * 2 / # v215
+
+        for v229, v230 in ipairs(v215) do
+            local v231 = v230
+            local v232 = (v229 - 1) * v228
+            local v233 = math.cos(v232) * 40
+            local v234
+
+            function v224()
+                v231.hrp.CFrame = CFrame.new(v233, 35, v234)
+                v231.hrp.AssemblyLinearVelocity = Vector3.zero
+            end
+
+            v234 = math.sin(v232) * 40
+            pcall(v224)
+            v221 = Instance.new("BodyPosition")
+            local v235 = v221
+            v221.MaxForce = Vector3.new(1000000000, 1000000000, 1000000000)
+            v235.P = 40000000
+            v235.Position = Vector3.new(v233, 35, v234)
+            v235.Parent = v230.hrp
+            task.delay(2, function()
+                pcall(function()
+                    v235:Destroy()
+                end)
+            end)
+            task.wait()
+        end
+
+        for v236 = 1, 8 do
+            for v237, v238 in ipairs(v215) do
+                v34:FireServer(v238.hrp, CFrame.new(0, 1000000000, 0))
+                task.wait()
+                v35:FireServer(v238.hrp)
+            end
+
+            task.wait(0.3)
+        end
+
+        v212 = {}
+        v22("DestroyServer", "完了。ラグは継続中。")
+        return unpack(v212)
+    end)
+end})
+v211:AddButton({Name = "Stop Lag", Callback = function()
+    v210()
+    v22("DestroyServer", "停止")
+end})
+
+local v239 = v106:AddSection({Name = "自動コイン獲得"})
+local v240 = v106:AddSection({Name = "自動時間リセット"})
+local v241 = v106:AddSection({Name = "自動土地請求"})
+local v242 = v12.Slots.Slots.Screen.SlotGui.TimeLeftFrame.TimeText
+
+local function v243(v244)
+    local v245 = v20.Character and v20.Character:FindFirstChild("HumanoidRootPart")
+
+    if v245 then
+        if v244 == "Spin" and _G.SavedPositionInSpin then
+            v245.CFrame = _G.SavedPositionInSpin
+        else
+            if v244 == "House" and _G.SavedPositionOutHouse then
+                v245.CFrame = _G.SavedPositionOutHouse
+            end
+        end
+    end
+end
+
+local function v246(v247)
+    local v248 = v20.Character and v20.Character:FindFirstChild("HumanoidRootPart")
+
+    if v248 then
+        if v247 == "Spin" then
+            _G.SavedPositionInSpin = v248.CFrame
+        else
+            if v247 == "House" then
+                _G.SavedPositionOutHouse = v248.CFrame
+            end
+        end
+    end
+end
+
+local function v249()
+    local v250
+
+    for v251, v252 in ipairs(v12.Slots:GetChildren()) do
+        if v252.SlotHandle and v252.SlotHandle.LightBall.Material ~= Enum.Material.Neon then
+            return false
+        end
+
+        v250 = true
+    end
+
+    return v250
+end
+
+v239:AddToggle({Name = "自動スピン", Default = false, Callback = function(v253)
+    _G.AutoFarmCoins = v253
+
+    if v253 then
+        task.spawn(function()
+            local v254
+            local v255
+
+            while true do
+                if _G.AutoFarmCoins then
+                    if v249() then
+                        v246("Spin")
+                        local v256
+                        v255 = task.spawn(function()
+                            while true do
+                                if v256 then
+                                    v83(v256.CFrame + Vector3.new(0, 5, 0))
+                                    task.wait(0.2)
+                                    v69(v256)
+                                end
+
+                                task.wait()
+                            end
+                        end)
+                        local v257 = v255
+
+                        for v258, v259 in ipairs(v12.Slots:GetChildren()) do
+                            local v260 = v259.SlotHandle.Handle
+                            v256 = v260
+                            v260.CanCollide = false
+
+                            for v261 = 1, 5 do
+                                task.wait(0.2)
+                            end
+
+                            v260.CanCollide = true
+
+                            if not v249() then
+                                break
+                            end
+                        end
+
+                        task.cancel(v257)
+                        v243("Spin")
+                    end
+
+                    task.wait(5)
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+end})
+
+local v262 = v239:AddLabel("残り時間: 0:00")
+local v263 = v239:AddLabel("獲得コイン: 0")
+
+v242.Changed:Connect(function(v264)
+    if v264 == "Text" then
+        v262:Set("残り時間: " .. v242.Text)
+    end
+end)
+task.spawn(function()
+    for v265, v266 in ipairs(v12.Slots:GetDescendants()) do
+        local v267 = v266
+
+        if v266.Name == "CoinAmount" and tostring(v266.Parent) == "CoinsFrame" then
+            v266.Changed:Connect(function(v268)
+                local v269 = v267.Parent.Parent.SpinningFrame.PlayerName
+
+                if v268 == "Text" and (v269.Text == v20.DisplayName and v263) then
+                    v263:Set(v267.Text)
+                end
+            end)
+        end
+    end
+end)
+
+local v270 = v240:AddLabel("土地時間: 0")
+
+task.spawn(function()
+    for v271, v272 in ipairs(v12.Plots:GetDescendants()) do
+        if v272.Name == "TimeRemainingNum" and v272.Parent.Value == v20.Name then
+            _G.RemainingTimeInHouse = v272
+            v272.Changed:Connect(function(v273)
+                if v270 then
+                    v270:Set("土地時間: " .. tostring(v273))
+                end
+            end)
+        end
+    end
+end)
+
+local v274
+v274 = v240:AddToggle({Name = "時間保存", Default = false, Callback = function(v275)
+    _G.AutoSaveHouseTime = v275
+
+    if v275 then
+        task.spawn(function()
+            local v276
+
+            while _G.AutoSaveHouseTime do
+                local v277 = "InfiniteHouseTime"
+
+                if v20[v277].Value then
+                    v274:Set(false)
+                    v22("欲張らないで！", "無限ハウスパス所持済み", 5)
+                    break
+                end
+
+                local v278 = _G.RemainingTimeInHouse
+
+                if typeof(v278) == "Instance" and (v278:IsDescendantOf(v12) and v278:IsA("IntValue")) then
+                    v276 = v278.Parent.Parent.Parent.Parent:FindFirstChild("PlotArea")
+                    v277 = v276
+
+                    if v278.Value < 20 and v277 then
+                        v246("House")
+                        task.wait()
+
+                        repeat
+                            v83(CFrame.new(v277.Position))
+                            task.wait(0.156)
+                            v276 = v278.Parent ~= nil or (not _G.AutoSaveHouseTime or v278.Value > 15)
+                        until v276
+
+                        v243("House")
+                    end
+                end
+
+                task.wait(2)
+            end
+        end)
+    end
+end})
+
+local v279 = Instance.new("IntValue")
+local v280 = v12.Plots:GetDescendants()
+
+local function v281()
+    local v282 = v12.Plots
+    local v283 = _G.PlotName
+
+    if v283 == "魔女の家" then
+        return v282:FindFirstChild("Plot3")
+    end
+
+    if v283 == "材木の家" then
+        return v282:FindFirstChild("Plot2")
+    end
+
+    if v283 == "普通の家" then
+        return v282:FindFirstChild("Plot1")
+    end
+
+    if v283 == "アメリカの家" then
+        return v282:FindFirstChild("Plot4")
+    end
+
+    if v283 == "中国の家" then
+        return v282:FindFirstChild("Plot5")
+    end
+end
+
+local v284
+local v285
+
+local function v286()
+    for v287, v288 in ipairs(v280) do
+        if v288.Name == "PlayerRole" then
+            local v289 = v288.Parent.PlayerDisplayName
+
+            local function v290()
+                local v291 = v285()
+                local v292 = v291
+                local v293
+                local v294
+                local v295
+
+                if v292 then
+                    v291 = v288:IsDescendantOf(v292) and (v288.Text == "Owner" and v288.Parent.Visible)
+                end
+
+                if v291 then
+                    v295 = false
+
+                    for v296, v297 in ipairs(v10:GetPlayers()) do
+                        if v297.DisplayName == v289.Text then
+                            v295 = true
+                            break
+                        end
+                    end
+
+                    if v284 then
+                        if v295 then
+                            v284:Set("土地所有者: " .. v289.Text)
+                        else
+                            v284:Set("土地利用可能!")
+                        end
+                    end
+                end
+            end
+
+            v288.Changed:Connect(function(v298)
+                if v298 == "Text" then
+                    v290()
+                end
+            end)
+            local v299 = v279.Changed:Connect(v290)
+            v290()
+        end
+    end
+end
+
+local function v300()
+    local v301 = v285()
+    local v302 = v301
+
+    if v301 then
+        v301 = v302.PlotSign.ThisPlotsOwners:FindFirstChild("Value")
+    end
+
+    if v301 then
+        return true
+    end
+end
+
+v285 = v281
+local v303
+
+local function v304()
+    local v305 = v303()
+
+    if v305 then
+        return 
+    end
+
+    v305 = v285()
+    local v306 = v305
+
+    if not v305 then
+        return 
+    end
+
+    local v307 = v306.PlotSign
+
+    local function v308()
+        for v309, v310 in ipairs(v307.ThisPlotsOwners:GetChildren()) do
+            if v310.Value == v20.Name then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    for v311, v312 in ipairs(v307:GetChildren()) do
+        if v308() then
+            break
+        end
+
+        if v312.Name == "Sign" then
+            local v313 = v312.Plus.PlusGrabPart
+            v83(v313.CFrame * CFrame.new(-5, 0, -5))
+
+            for v314 = 1, 15 do
+                v69(v313)
+                task.wait()
+            end
+        end
+    end
+end
+
+v303 = v300
+v284 = nil
+local v315
+
+local function v316()
+    for v317, v318 in ipairs(v280) do
+        if v318.Name == "ThisPlotsOwners" then
+            local function v319()
+                local v320 = v285()
+                local v321 = v320
+
+                if v320 then
+                    v320 = v318:IsDescendantOf(v321)
+                end
+
+                if v320 then
+                    local v322 = # v318:GetChildren()
+
+                    if v315 then
+                        v315:Set("土地内プレイヤー: " .. v322)
+                    end
+
+                    if v322 == 0 and v284 then
+                        v284:Set("土地利用可能!")
+                    end
+                end
+            end
+
+            local v323 = v279.Changed:Connect(v319)
+            local v324 = v318.ChildAdded:Connect(v319)
+            local v325 = v318.ChildRemoved:Connect(v319)
+            v319()
+        end
+    end
+end
+
+local v326 = "Default"
+
+v241:AddDropdown({Name = "土地", [v326] = "魔女の家", Options = {"魔女の家", "材木の家", "普通の家", "アメリカの家", "中国の家"}, Callback = function(v327)
+    _G.PlotName = v327
+    v279.Value = v279.Value + 1
+end})
+task.spawn(function()
+    v286()
+    task.wait()
+    v316()
+end)
+
+v284 = v241:AddLabel("土地所有者:")
+v315 = v241:AddLabel("土地内プレイヤー: 0")
+
+v241:AddButton({Name = "土地請求!", Callback = function()
+    v304()
+end})
+
+local v328 = {}
+
+for v329 = 1, 10 do
+    v328[v329] = Color3.new(1, 0, 0)
+end
+
+local v330 = v103:AddSection({Name = "ラインカラー変更"})
+v326 = v103:AddSection({Name = "ラインエフェクト"})
+local v331 = v103:AddSection({Name = "サーバーストレス"})
+local v332 = 150
+
+v331:AddToggle({Name = "サーバーラグ", Default = false, Callback = function(v333)
+    _G.ServerLag = v333
+    task.spawn(function()
+        while true do
+            if _G.ServerLag then
+                for v334 = 0, v332 do
+                    for v335, v336 in ipairs(v10:GetPlayers()) do
+                        if v336.Character and v336.Character:FindFirstChild("Torso") then
+                            v34:FireServer(v336.Character.Torso, v336.Character.Torso.CFrame)
+                        end
+                    end
+                end
+
+                task.wait(1)
+                continue
+            end
+
+            break
+        end
+    end)
+end})
+v331:AddSlider({Name = "ラグ強度", Min = 1, Max = 400, Default = 150, Color = Color3.fromRGB(255, 255, 255), Increment = 1, ValueName = "自分か誰かをキックできます", Callback = function(v337)
+    v332 = v337
+end})
+v330:AddColorpicker({Name = "色を選択", Default = Color3.fromRGB(255, 0, 0), Callback = function(v338)
+    _G.LineColorChangeValue = v338
+end})
+v330:AddButton({Name = "色を適用", Callback = function()
+    for v339 = 1, 10 do
+        if v339 == 1 then
+            v328[v339] = ColorSequence.new(_G.LineColorChangeValue, 1)
+        else
+            local v340 = _G.LineColorChangeValue
+            v328[v339] = Color3.new(v340.R, v340.G, v340.B)
+        end
+    end
+
+    v39:FireServer(unpack(v328))
+end})
+v326:AddToggle({Name = "クレイジーライン (ソフトラグ)", Default = false, Callback = function(v341)
+    _G.CrazyLine = v341
+
+    if v341 then
+        task.spawn(function()
+            while true do
+                if _G.CrazyLine then
+                    for v342, v343 in ipairs(v10:GetPlayers()) do
+                        if v343 ~= v20 and (v343.Character and v343.Character:FindFirstChild("Torso")) then
+                            v34:FireServer(v343.Character.Torso, CFrame.new(0.12640380859375, 0.96063375473022, -0.50000095367432, 0.99852126836777, 0, -0.054362770169973, -6.4805472099749e-09, 1, -1.1903301100347e-07, 0.054362770169973, 5.9604644775391e-08, 0.99852126836777))
+                        end
+
+                        task.wait()
+                    end
+
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+end})
+v326:AddToggle({Name = "透明ライン", Default = false, Callback = function(v344)
+    _G.InvisibleLine = v344
+end})
+
+local v345 = Instance.new("Model", v12)
+v345.Name = "Characters"
+
+local v346 = Instance.new("Highlight")
+v346.Enabled = true
+local v347 = v102:AddSection({Name = "ESPハイライト"})
+local v348 = v102:AddSection({Name = "ESPバッジ"})
+
+v347:AddToggle({Name = "ESP (ハイライト)", Default = false, Callback = function(v349)
+    _G.ESP_Highlight = v349
+
+    if v349 then
+        v346.Parent = v345
+        task.spawn(function()
+            while _G.ESP_Highlight do
+                for v350, v351 in ipairs(v10:GetPlayers()) do
+                    local v352 = v351
+
+                    if v351 ~= v20 and v351.Character then
+                        pcall(function()
+                            v352.Character.Parent = v345
+                        end)
+                    end
+                end
+
+                task.wait(2)
+            end
+
+            v346.Parent = nil
+        end)
+    end
+end})
+v347:AddColorpicker({Name = "フィルカラー", Default = Color3.fromRGB(255, 0, 0), Callback = function(v353)
+    v346.FillColor = v353
+end})
+v347:AddSlider({Name = "フィル透明度", Min = 0, Max = 1, Default = 0.5, Color = Color3.fromRGB(255, 255, 255), Increment = 0.1, ValueName = "フィル透明度", Callback = function(v354)
+    v346.FillTransparency = v354
+end})
+v347:AddColorpicker({Name = "アウトラインカラー", Default = Color3.fromRGB(255, 0, 0), Callback = function(v355)
+    v346.OutlineColor = v355
+end})
+v347:AddSlider({Name = "アウトライン透明度", Min = 0, Max = 1, Default = 0.5, Color = Color3.fromRGB(255, 255, 255), Increment = 0.1, ValueName = "アウトライン透明度", Callback = function(v356)
+    v346.OutlineTransparency = v356
+end})
+v347:AddDropdown({Name = "ハイライトモード", Default = "AlwaysOnTop", Options = {"AlwaysOnTop", "Occluded"}, Callback = function(v357)
+    v346.DepthMode = Enum.HighlightDepthMode[v357]
+end})
+
+local v362 = (function()
+    local v358 = Instance.new("BillboardGui")
+    v358.Name = "ESP"
+    v358.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    v358.Active = true
+    v358.AlwaysOnTop = true
+    v358.ExtentsOffset = Vector3.new(0, 10, 0)
+    v358.Size = UDim2.new(3, 50, 3, 45)
+    local v359 = Instance.new("ImageButton", v358)
+    v359.Name = "UserImage"
+    v359.AnchorPoint = Vector2.new(0.5, 0.5)
+    v359.BackgroundTransparency = 1
+    v359.Position = UDim2.new(0.5, 0, 0.3, 0)
+    v359.Size = UDim2.new(0.5, 5, 0.5, 5)
+    v359.Image = ""
+    Instance.new("UICorner", v359).CornerRadius = UDim.new(2, 0)
+    local v360 = Instance.new("TextLabel", v358)
+    v360.Name = "Username"
+    v360.AnchorPoint = Vector2.new(0.5, 0.5)
+    v360.BackgroundTransparency = 1
+    v360.Position = UDim2.new(0.5, 0, 0.76, 0)
+    v360.Size = UDim2.new(1, 5, 0.34, 5)
+    v360.Font = Enum.Font.SourceSans
+    v360.TextColor3 = Color3.new(1, 1, 1)
+    v360.TextScaled = true
+    v360.TextSize = 35
+    v360.TextStrokeTransparency = 0
+    v360.TextWrapped = true
+    local v361 = Instance.new("UITextSizeConstraint", v360)
+    v361.MaxTextSize = 35
+    v361.MinTextSize = 15
+    Instance.new("UIAspectRatioConstraint", v358).AspectRatio = 1.043
+    return v358
+end)()
+
+local function v363(v364)
+    local v365 = v364.Character
+
+    if not v365 then
+        return 
+    end
+
+    local v366 = v364.Character
+    v365 = v366:WaitForChild("Head", 1)
+    local v367 = v365
+
+    if not v365 or v366:FindFirstChild("ESP") then
+        return 
+    end
+
+    v365 = v362:Clone()
+    local v368 = v365
+    v365.Parent = v366
+    v368.Adornee = v367
+    local v369 = v368.Username
+    v369.Text = v364.Name
+    local v370 = v368.UserImage
+    v370.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. v364.UserId .. "&width=420&height=420&format=png"
+    task.spawn(function()
+        while true do
+            if v366.Parent and _G.ESP_Icon then
+                task.wait(0.25)
+                continue
+            end
+
+            break
+        end
+
+        v368:Destroy()
+    end)
+end
+
+v348:AddToggle({Name = "ESP (アイコン)", Default = false, Callback = function(v371)
+    local v372
+    _G.ESP_Icon = v371
+
+    if v371 then
+        local v373 = {}
+
+        local function v374(v375)
+            if v375 == v20 then
+                return 
+            end
+
+            local v376 = v375.CharacterAdded:Connect(function()
+                task.wait(0.5)
+                v363(v375)
+            end)
+            v373[# v373 + 1] = v375.CharacterAdded
+            v363(v375)
+        end
+
+        for v377, v378 in ipairs(v10:GetPlayers()) do
+            v374(v378)
+        end
+
+        v372 = v10.PlayerAdded:Connect(v374)
+        local v379 = v372
+        task.spawn(function()
+            while _G.ESP_Icon do
+                task.wait(0.1)
+            end
+
+            v379:Disconnect()
+        end)
+    end
+end})
+
+local v380 = v101:AddSection({Name = "歩行速度"})
+local v381 = v101:AddSection({Name = "無限パワージャンプ"})
+local v382 = v101:AddSection({Name = "ノークリップ"})
+local v383 = 0.15
+
+v380:AddToggle({Name = "歩行速度", Default = false, Callback = function(v384)
+    _G.SuperSpeed = v384
+end})
+v380:AddSlider({Name = "速度", Min = 0.1, Max = 5, Default = 0.1, Color = Color3.fromRGB(255, 255, 255), Increment = 0.01, ValueName = "", Callback = function(v385)
+    v383 = v385
+end})
+v381:AddToggle({Name = "無限ジャンプ", Default = false, Callback = function(v386)
+    _G.InfiniteJump = v386
+end})
+v381:AddSlider({Name = "ジャンプ力", Min = 24, Max = 1000, Default = 24, Color = Color3.fromRGB(255, 255, 255), Increment = 10, ValueName = "", Callback = function(v387)
+    _G.InfiniteJumpPower = v387
+    local v388 = v20.Character
+
+    if v388 then
+        local v389 = v388:FindFirstChildOfClass("Humanoid")
+
+        if v389 then
+            v389.JumpPower = v387
+        end
+    end
+end})
+v382:AddToggle({Name = "ノークリップ", Default = false, Callback = function(v390)
+    _G.NoclipToggle = v390
+
+    if v390 then
+        v65()
+    else
+        v77()
+    end
+end})
+
+local v391 = v104:AddSection({Name = "通常オーラ"})
+local v392 = v104:AddSection({Name = "フリングオーラ"})
+local v393 = v104:AddSection({Name = "キックオーラ"})
+local v394 = v104:AddSection({Name = "オーラホワイトリスト"})
+local v395 = {}
+
+local function v396(v397)
+    local v398 = typeof
+
+    if v398(v397) ~= "Instance" then
+        return false
+    end
+
+    if v397 == v20 then
+        return false
+    end
+
+    local v399 = "Player"
+
+    if v397:IsA(v399) and v397.Character then
+        local v400 = v397.Character
+        v399 = v400:IsDescendantOf(v12)
+        v398 = v399
+
+        if v399 then
+            v398 = v400:FindFirstChild("HumanoidRootPart") and (v400:FindFirstChildOfClass("Humanoid") and v400.Humanoid.Health > 0)
+        end
+
+        if v398 then
+            return true
+        end
+
+        return false
+    end
+
+    return false
+end
+
+local v401
+
+local function v402(v403)
+    if v401 and table.find(v395, v403.Name) then
+        return true
+    end
+
+    return false
+end
+
+v401 = false
+
+local function v404(v405)
+    return v396(v405) and (not v50(v405) and not v402(v405))
+end
+
+local v406 = v12:FindFirstChild("Map")
+local v407
+local v408
+local v409
+
+if v406 then
+    local v410 = v406:FindFirstChild("Hole")
+
+    if v410 then
+        local v411 = v410:FindFirstChild("PoisonBigHole")
+        local v412 = v410:FindFirstChild("PoisonSmallHole")
+
+        if v411 then
+            v407 = v411:FindFirstChild("PoisonHurtPart")
+        end
+
+        if v412 then
+            v408 = v412:FindFirstChild("PoisonHurtPart")
+        end
+    end
+
+    local v413 = v406:FindFirstChild("FactoryIsland")
+
+    if v413 then
+        local v414 = v413:FindFirstChild("PoisonContainer")
+
+        if v414 then
+            v409 = v414:FindFirstChild("PoisonHurtPart")
+        end
+    end
+end
+
+if v407 then
+    v407.Size = Vector3.new(2, 2, 2)
+    v407.Position = Vector3.new(0, -50, 0)
+end
+
+if v408 then
+    v408.Size = Vector3.new(2, 2, 2)
+    v408.Position = Vector3.new(0, -50, 0)
+end
+
+if v409 then
+    v409.Size = Vector3.new(2, 2, 2)
+    v409.Position = Vector3.new(0, -50, 0)
+end
+
+local function v415(v416)
+    if not v416:FindFirstChild("SkyVelocity") then
+        local v417 = Instance.new("BodyVelocity", v416)
+        v417.Name = "SkyVelocity"
+        v417.Velocity = Vector3.new(0, 100000000000000, 0)
+        v417.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+    end
+end
+
+v391:AddToggle({Name = "毒オーラ", Default = false, Callback = function(v418)
+    _G.Poison_Aura = v418
+
+    if v418 then
+        task.spawn(function()
+            while true do
+                if _G.Poison_Aura then
+                    for v419, v420 in ipairs(v10:GetPlayers()) do
+                        if v404(v420) then
+                            local v421 = v420.Character:FindFirstChild("Head")
+
+                            if v421 and v93(v421) then
+                                if v407 then
+                                    v407.CFrame = v421.CFrame
+                                end
+
+                                if v408 then
+                                    v408.CFrame = v421.CFrame
+                                end
+
+                                if v409 then
+                                    v409.CFrame = v421.CFrame
+                                end
+
+                                task.wait()
+
+                                if v407 then
+                                    v407.Position = Vector3.new(0, -50, 0)
+                                end
+
+                                if v408 then
+                                    v408.Position = Vector3.new(0, -50, 0)
+                                end
+
+                                if v409 then
+                                    v409.Position = Vector3.new(0, -50, 0)
+                                end
+                            end
+                        end
+                    end
+
+                    task.wait()
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+end})
+v391:AddToggle({Name = "死のオーラ", Default = false, Callback = function(v422)
+    _G.DeathAura = v422
+
+    if v422 then
+        task.spawn(function()
+            while true do
+                if _G.DeathAura then
+                    for v423, v424 in ipairs(v10:GetPlayers()) do
+                        if v404(v424) then
+                            local v425 = v424.Character
+                            local v426 = v425:FindFirstChild("HumanoidRootPart")
+                            local v427 = v425:FindFirstChildOfClass("Humanoid")
+
+                            if v426 and (v427 and v93(v426)) then
+                                v35:FireServer(v426)
+                                v415(v426)
+                                v427.BreakJointsOnDeath = false
+                                v427:ChangeState(Enum.HumanoidStateType.Dead)
+                                v427.Jump = true
+                                v427.Sit = false
+                            end
+                        end
+                    end
+
+                    task.wait()
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+end})
+v392:AddToggle({Name = "フリングオーラ", Default = false, Callback = function(v428)
+    _G.FlingAura = v428
+
+    if v428 then
+        task.spawn(function()
+            local v429
+            local v430
+
+            while true do
+                if _G.FlingAura then
+                    for v431, v432 in ipairs(v10:GetPlayers()) do
+                        if v404(v432) then
+                            local v433 = "HumanoidRootPart"
+                            local v434 = v432.Character:FindFirstChild(v433)
+
+                            if v434 and (v93(v434) and not v434:FindFirstChild("FlingAuraVelocity")) then
+                                v433 = v79()
+
+                                if v433 then
+                                    v430 = v54(v433.Position, v434.Position)
+                                    local v435 = Instance.new("BodyVelocity", v434)
+                                    v435.Name = "FlingAuraVelocity"
+                                    v435.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+                                    v435.Velocity = Vector3.new(v430.lookVector.X, 0.5, v430.lookVector.Z) * (_G.FlingStrength or 400)
+                                    v11:AddItem(v435, 1)
+                                end
+                            end
+                        end
+                    end
+
+                    task.wait(0.1)
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+end})
+v392:AddSlider({Name = "強度", Min = 400, Max = 10000, Default = 400, Color = Color3.fromRGB(255, 255, 255), Increment = 100, ValueName = "", Callback = function(v436)
+    _G.FlingStrength = v436
+end})
+v393:AddToggle({Name = "キックオーラ", Default = false, Callback = function(v437)
+    _G.KickAura = v437
+
+    if v437 then
+        task.spawn(function()
+            while true do
+                if _G.KickAura then
+                    for v438, v439 in ipairs(v10:GetPlayers()) do
+                        if v404(v439) then
+                            local v440 = v439.Character:FindFirstChild("HumanoidRootPart")
+
+                            if v440 and (v440:FindFirstChild("FirePlayerPart") and v93(v440)) then
+                                v415(v440)
+                                v35:FireServer(v440)
+                            end
+                        end
+                    end
+
+                    task.wait()
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+end})
+v394:AddToggle({Name = "フレンドをホワイトリスト", Default = false, Callback = function(v441)
+    v401 = v441
+end})
+task.spawn(function()
+    for v442, v443 in ipairs(v10:GetPlayers()) do
+        if v443 ~= v20 and v443:IsFriendsWith(v20.UserId) then
+            if not table.find(v395, v443.Name) then
+                table.insert(v395, v443.Name)
+            end
+        end
+    end
+
+    v10.PlayerAdded:Connect(function(v444)
+        if v444:IsFriendsWith(v20.UserId) and not table.find(v395, v444.Name) then
+            table.insert(v395, v444.Name)
+        end
+    end)
+end)
+
+local v445 = v99:AddSection({Name = "その他"})
+local v446 = v99:AddSection({Name = "パースペクティブ"})
+
+v445:AddToggle({Name = "毒グラブ", Default = false, Callback = function(v447)
+    _G.Poison_Grab = v447
+end})
+v445:AddToggle({Name = "死のグラブ", Default = false, Callback = function(v448)
+    _G.Death_Grab = v448
+end})
+v445:AddToggle({Name = "マスレスグラブ", Default = false, Callback = function(v449)
+    _G.MasslessGrab = v449
+end})
+v445:AddToggle({Name = "ノークリップグラブ", Default = false, Callback = function(v450)
+    _G.NoclipGrab = v450
+end})
+
+local v451 = 50
+
+local v452 = Instance.new("ColorCorrectionEffect", v3)
+v452.Enabled = false
+v452.Saturation = 0
+
+local function v453(v454)
+    if v454 then
+        v452.Enabled = true
+        v13:Create(v452, TweenInfo.new(0.6, Enum.EasingStyle.Linear), {Saturation = -0.3}):Play()
+    else
+        pcall(function()
+            v452.Enabled = false
+            v452.Saturation = 0
+        end)
+    end
+end
+
+v446:AddToggle({Name = "パースペクティブグラブ", Default = false, Callback = function(v455)
+    _G.PerspectiveGrab = v455
+end})
+v446:AddSlider({Name = "速度", Min = 50, Max = 150, Default = 50, Color = Color3.fromRGB(255, 255, 255), Increment = 1, ValueName = "", Callback = function(v456)
+    v451 = v456
+end})
+
+local function v457(v458, v459, v460)
+    return v458:FindFirstChild(v459) or v458:WaitForChild(v459, v460 or 3)
+end
+
+local v461
+local v462 = {AntiSticky = false, AntiGrabToggle = false, AntiGrabNRD = false, struggle_event_ref = nil, is_held_flag = nil, nrd_connections = {}, grab_defense_nrd_processing = false, nrd_walk_lock = false, struggle_remote_nrd = nil, ragdoll_remote_nrd = nil, AntiLag = false, AutoAntiLag = false, auto_antilag_thread = nil, AutoAntiLagThread = false, beam_count = 0, AntiKickKunai = false, AntiKickJointBreak = false, AntiKickGrab = false, antiKickCoroutine = nil}
+local v463
+
+local function v464()
+    v463.AntiSticky = false
+    pcall(function()
+        if v20.PlayerScripts:FindFirstChild("StickyPartsTouchDetection") then
+            v20.PlayerScripts.StickyPartsTouchDetection.Enabled = true
+        end
+    end)
+end
+
+v463 = v462
+
+local function v465()
+    v463.AntiSticky = true
+    pcall(function()
+        if v20.PlayerScripts:FindFirstChild("StickyPartsTouchDetection") then
+            v20.PlayerScripts.StickyPartsTouchDetection.Enabled = false
+        end
+    end)
+end
+
+local function v466()
+    local v467 = v14:WaitForChild("CharacterEvents", 10)
+
+    if v467 then
+        v463.struggle_event_ref = v467:WaitForChild("Struggle", 5)
+        v463.ragdoll_remote_nrd = v467:FindFirstChild("RagdollRemote")
+        v463.struggle_remote_nrd = v467:FindFirstChild("Struggle")
+    end
+
+    v463.is_held_flag = v20:WaitForChild("IsHeld", 10)
+end
+
+local function v468()
+    v463.AutoAntiLag = true
+    v463.AutoAntiLagThread = true
+    v463.auto_antilag_thread = task.spawn(function()
+        while v463.AutoAntiLagThread do
+            task.wait(0.5)
+
+            if v463.beam_count > 100 then
+                pcall(function()
+                    if v20.PlayerScripts:FindFirstChild("CharacterAndBeamMove") then
+                        v20.PlayerScripts.CharacterAndBeamMove.Enabled = false
+                    end
+                end)
+                v463.beam_count = 0
+            end
+        end
+    end)
+end
+
+task.spawn(v466)
+
+local function v469()
+    v463.AutoAntiLag = false
+    v463.AutoAntiLagThread = false
+
+    if v463.auto_antilag_thread then
+        task.cancel(v463.auto_antilag_thread)
+        v463.auto_antilag_thread = nil
+    end
+
+    pcall(function()
+        if v20.PlayerScripts:FindFirstChild("CharacterAndBeamMove") then
+            v20.PlayerScripts.CharacterAndBeamMove.Enabled = true
+        end
+    end)
+end
+
+local function v470()
+    v463.AntiKickGrab = false
+
+    if v463.antiKickCoroutine then
+        v463.antiKickCoroutine:Disconnect()
+        v463.antiKickCoroutine = nil
+    end
+end
+
+local v471 = v16.Heartbeat
+
+local function v472(v473)
+    local v474 = v463.AntiGrabNRD
+
+    if not v474 then
+        return 
+    end
+
+    v474 = v457(v473, "HumanoidRootPart", 5)
+    local v475 = v474
+    v474 = v457(v473, "Humanoid", 5)
+    local v476 = v474
+    v474 = v457(v473, "Head", 5)
+    local v477 = v474
+
+    if not v475 or (not v476 or not v477) then
+        return 
+    end
+
+    v474 = v477.ChildAdded:Connect(function(v478)
+        local v479 = v463.AntiGrabNRD
+
+        if not v479 then
+            return 
+        end
+
+        if v478 and v478.Name == "PartOwner" then
+            if not v463.grab_defense_nrd_processing then
+                v463.grab_defense_nrd_processing = true
+                pcall(function()
+                    v476.Sit = false
+                end)
+                pcall(function()
+                    if v463.struggle_remote_nrd then
+                        v463.struggle_remote_nrd:FireServer(v20)
+                    end
+                end)
+                task.spawn(function()
+                    while true do
+                        if v463.AntiGrabNRD and (v477 and v477:FindFirstChild("PartOwner")) then
+                            pcall(function()
+                                if v463.struggle_remote_nrd then
+                                    v463.struggle_remote_nrd:FireServer(v20)
+                                end
+                            end)
+                            pcall(function()
+                                if v463.ragdoll_remote_nrd then
+                                    v463.ragdoll_remote_nrd:FireServer(v475, 0)
+                                end
+                            end)
+                            task.wait()
+                            continue
+                        end
+
+                        break
+                    end
+                end)
+                pcall(function()
+                    v475.Anchored = true
+                end)
+
+                if not v463.nrd_walk_lock then
+                    v463.nrd_walk_lock = true
+
+                    while true do
+                        if v463.AntiGrabNRD and task.wait() then
+                            v479 = v20:FindFirstChild("IsHeld")
+
+                            if not v479 or not v479.Value then
+                                break
+                            end
+
+                            pcall(function()
+                                if v476 and v476.MoveDirection then
+                                    v475.CFrame = v475.CFrame + v476.MoveDirection * 0.43
+                                end
+                            end)
+                            continue
+                        end
+
+                        break
+                    end
+
+                    v463.nrd_walk_lock = false
+                end
+
+                pcall(function()
+                    v475.Anchored = false
+                end)
+                v463.grab_defense_nrd_processing = false
+            end
+        end
+    end)
+    table.insert(v463.nrd_connections, v474)
+    v474 = v457(v476, "Ragdolled", 3)
+    local v480 = v474
+
+    if v474 then
+        v474 = v474.Changed:Connect(function()
+            if not v463.AntiGrabNRD then
+                return 
+            end
+
+            if v480.Value then
+                for v481, v482 in pairs(v473:GetChildren()) do
+                    local v483 = v482
+
+                    if v482:IsA("BasePart") and (v482:FindFirstChild("BallSocketConstraint") and v482.Name ~= "Head") then
+                        pcall(function()
+                            v483.BallSocketConstraint.Enabled = false
+                        end)
+
+                        if v482:FindFirstChild("RagdollLimbPart") then
+                            pcall(function()
+                                v483.RagdollLimbPart.WeldConstraint.Enabled = false
+                            end)
+                        end
+                    end
+                end
+            end
+        end)
+        table.insert(v463.nrd_connections, v474)
+    end
+
+    v474 = v457(v475, "WeldHRP", 3)
+    local v484 = v474
+
+    if v474 then
+        v474 = v474.Changed:Connect(function()
+            if not v463.AntiGrabNRD then
+                return 
+            end
+
+            if v484.Enabled then
+                while not v476.Sit do
+                    task.wait()
+                end
+
+                pcall(function()
+                    v476.Sit = false
+                    v476.AutoRotate = true
+                    v476.HipHeight = 1
+                end)
+
+                while true do
+                    if v484.Enabled and task.wait() then
+                        pcall(function()
+                            v477.CFrame = v475.CFrame + Vector3.new(0, 1.35, 0)
+                        end)
+                        continue
+                    end
+
+                    break
+                end
+
+                pcall(function()
+                    v476.HipHeight = 0
+                end)
+            end
+        end)
+        table.insert(v463.nrd_connections, v474)
+    end
+end
+
+v471:Connect(function()
+    if not v463.AntiGrabToggle then
+        return 
+    end
+
+    local v485 = v20.Character
+
+    if not v485 then
+        return 
+    end
+
+    local v486 = v485:FindFirstChild("HumanoidRootPart")
+
+    if not v486 then
+        return 
+    end
+
+    if v463.is_held_flag and v463.is_held_flag.Value == true then
+        pcall(function()
+            if v463.struggle_event_ref then
+                v463.struggle_event_ref:FireServer(v20)
+            end
+        end)
+        v486.Velocity = Vector3.zero
+        v486.Anchored = true
+    else
+        v486.Anchored = false
+    end
+end)
+
+local function v487()
+    v463.AntiGrabToggle = true
+end
+
+local function v488()
+    v463.AntiLag = true
+    pcall(function()
+        if v20.PlayerScripts:FindFirstChild("CharacterAndBeamMove") then
+            v20.PlayerScripts.CharacterAndBeamMove.Enabled = false
+        end
+    end)
+end
+
+local function v489()
+    for v490, v491 in ipairs(v463.nrd_connections) do
+        pcall(function()
+            v491:Disconnect()
+        end)
+    end
+
+    v463.nrd_connections = {}
+end
+
+local function v492()
+    v463.AntiGrabToggle = false
+    local v493 = v20.Character
+
+    if v493 then
+        local v494 = v493:FindFirstChild("HumanoidRootPart")
+
+        if v494 then
+            v494.Anchored = false
+        end
+    end
+end
+
+local v495
+
+local function v496()
+    v463.AntiGrabNRD = true
+    v489()
+    task.spawn(function()
+        local v497 = v14:FindFirstChild("CharacterEvents")
+
+        if v497 then
+            v463.struggle_remote_nrd = v497:FindFirstChild("Struggle")
+            v463.ragdoll_remote_nrd = v497:FindFirstChild("RagdollRemote")
+        end
+    end)
+
+    if v20.Character then
+        task.defer(function()
+            v495(v20.Character)
+        end)
+    end
+end
+
+v495 = v472
+
+local function v498()
+    v463.AntiLag = false
+    pcall(function()
+        if v20.PlayerScripts:FindFirstChild("CharacterAndBeamMove") then
+            v20.PlayerScripts.CharacterAndBeamMove.Enabled = true
+        end
+    end)
+end
+
+local function v499()
+    v463.AntiGrabNRD = false
+    v463.grab_defense_nrd_processing = false
+    v463.nrd_walk_lock = false
+    v489()
+end
+
+v12.DescendantAdded:Connect(function(v500)
+    if v500.Name == "GrabBeam" then
+        v463.beam_count = v463.beam_count + 1
+    end
+end)
+
+local function v501()
+    local v502
+    local v503 = "SpawnedInToys"
+    v502 = v12:FindFirstChild(v20.Name .. v503)
+    local v504 = v502
+    v503 = v14:FindFirstChild("MenuToys")
+    v502 = v503
+
+    if v503 then
+        v503 = v14.MenuToys:FindFirstChild("DestroyToy")
+        v502 = v503
+    end
+
+    local v505 = v502
+
+    if v504 and v505 then
+        for v506, v507 in pairs(v504:GetChildren()) do
+            if v507.Name == "AntiKick" or v507.Name == "NinjaShuriken" then
+                pcall(function()
+                    v505:FireServer(v507)
+                end)
+            end
+        end
+    end
+end
+
+local function v508()
+    v463.AntiKickGrab = true
+    v463.antiKickCoroutine = v16.Heartbeat:Connect(function()
+        local v509
+        local v510
+        local v511 = v20.Character
+
+        if v511 and (v511:FindFirstChild("HumanoidRootPart") and v511.HumanoidRootPart:FindFirstChild("FirePlayerPart")) then
+            v509 = v511.HumanoidRootPart.FirePlayerPart:FindFirstChild("PartOwner")
+            v510 = v509
+
+            if v510 then
+                v509 = v510.Value ~= v20.Name
+            end
+
+            if v509 then
+                v509 = pcall(function()
+                    local v512 = v14:FindFirstChild("CharacterEvents")
+                    local v513 = v512
+
+                    if v513 then
+                        v512 = v513:FindFirstChild("RagdollRemote")
+                    end
+
+                    if v512 then
+                        v513.RagdollRemote:FireServer(v511.HumanoidRootPart, 0)
+                    end
+
+                    task.wait(0.1)
+
+                    if v513 and v513:FindFirstChild("Struggle") then
+                        v513.Struggle:FireServer(v20)
+                    end
+                end)
+            end
+        end
+    end)
+end
+
+local function v514()
+    v463.AntiKickKunai = true
+    task.spawn(function()
+        local v515
+        local v516
+        local v517
+        local v518 = v14:WaitForChild("GrabEvents"):WaitForChild("SetNetworkOwner")
+        local v519
+        local v520
+        local v521 = v14:WaitForChild("PlayerEvents"):WaitForChild("StickyPartEvent")
+        local v522 = v14:WaitForChild("MenuToys"):WaitForChild("SpawnToyRemoteFunction")
+        v516 = v20:WaitForChild("CanSpawnToy")
+
+        local function v523()
+            if v20.Character and v20.Character:FindFirstChild("HumanoidRootPart") then
+                return v20.Character.HumanoidRootPart
+            end
+
+            return v20.CharacterAdded:Wait():WaitForChild("HumanoidRootPart")
+        end
+
+        v517 = v516
+        local v524
+        local v525
+        local v526
+
+        while v463.AntiKickKunai do
+            task.wait(0.05)
+
+            if not v20.Character or (not v20.Character:FindFirstChild("Humanoid") or v20.Character.Humanoid.Health <= 0) then
+
+            else
+                v516 = v12:FindFirstChild(v20.Name .. "SpawnedInToys")
+                v515 = v516
+
+                if v516 then
+                    v526 = v515:FindFirstChild("NinjaShuriken")
+                    v520 = v526
+
+                    if not v526 then
+                        v526 = v515:FindFirstChild("AntiKick")
+                        v520 = v526
+                    end
+
+                    v516 = v520
+                end
+
+                local v527 = v516
+
+                if not v516 and v517.Value then
+                    local v528 = v523()
+
+                    if v528 then
+                        task.spawn(function()
+                            pcall(function()
+                                v522:InvokeServer("NinjaShuriken", v528.CFrame * CFrame.new(0, 2, 2), Vector3.zero)
+                            end)
+                        end)
+                    end
+
+                    task.wait(0.5)
+                    v516 = v515
+
+                    if v515 then
+                        v524 = v515:FindFirstChild("NinjaShuriken")
+                        v519 = v524
+
+                        if not v524 then
+                            v524 = v515:FindFirstChild("AntiKick")
+                            v519 = v524
+                        end
+
+                        v516 = v519
+                    end
+
+                    v527 = v516
+                end
+
+                v520 = v527
+
+                if v527 then
+                    v526 = v527:FindFirstChild("StickyPart")
+                    v520 = v526
+                end
+
+                if v520 then
+                    v527.Name = "AntiKick"
+                    local v529 = v523()
+
+                    if v529 then
+                        local v530 = v529:FindFirstChild("FirePlayerPart")
+
+                        if v530 then
+                            for v531, v532 in pairs(v527:GetChildren()) do
+                                if v532:IsA("BasePart") then
+                                    v532.CanTouch = false
+                                    v532.CanCollide = false
+                                    v532.CanQuery = false
+                                    v532.Transparency = 1
+                                end
+                            end
+
+                            pcall(function()
+                                v518:FireServer(v527.SoundPart, v527.SoundPart.CFrame)
+                            end)
+                            v527:PivotTo(v530.CFrame * CFrame.Angles(0, math.rad(90), math.rad(90)))
+                            v521:FireServer(v527.StickyPart, v530, CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(90), math.rad(90)))
+                        end
+                    end
+                end
+            end
+        end
+
+        v516 = {}
+        v501()
+        return unpack(v516)
+    end)
+end
+
+local function v533()
+    v463.AntiKickKunai = false
+    v501()
+end
+
+local v534
+local v535
+
+local function v536()
+    v463.AntiKickJointBreak = true
+    local v537 = CFrame.new(-272.2197265625, -7.3504037857056, 475.01089477539)
+    v12.FallenPartsDestroyHeight = 0 / 0
+    v534 = {}
+    local v538
+
+    local function v539()
+        local v540
+        local v541 = v20.Character
+
+        if not v541 then
+            return 
+        end
+
+        v538 = v541:WaitForChild("HumanoidRootPart")
+
+        for v542, v543 in ipairs(v541:GetDescendants()) do
+            if v543:IsA("Motor6D") then
+                v534[v543] = v543.Part0
+                v543.Part0 = nil
+            end
+        end
+
+        v538.CFrame = v537
+        v540 = v16.RenderStepped:Connect(function()
+            if v538 and v538.Parent then
+                v538.AssemblyLinearVelocity = Vector3.zero
+                v538.AssemblyAngularVelocity = Vector3.zero
+            end
+        end)
+        v535 = v540
+    end
+
+    local function v544()
+        if v535 then
+            v535:Disconnect()
+            v535 = nil
+        end
+
+        for v545, v546 in pairs(v534) do
+            if v545 and v545.Parent then
+                v545.Part0 = v546
+            end
+        end
+
+        v534 = {}
+    end
+
+    local function v547()
+        if not v463.AntiKickJointBreak then
+            return 
+        end
+
+        if v535 then
+            v544()
+        else
+            v539()
+        end
+    end
+
+    v547()
+    task.wait(0.12)
+    v547()
+    v20.CharacterAdded:Once(function()
+        task.wait(0.25)
+
+        if v463.AntiKickJointBreak then
+            v547()
+            task.wait(0.12)
+            v547()
+        end
+    end)
+end
+
+v534 = {}
+v535 = nil
+
+local function v548()
+    v463.AntiKickJointBreak = false
+
+    if v535 then
+        v535:Disconnect()
+        v535 = nil
+    end
+
+    for v549, v550 in pairs(v534) do
+        if v549 and v549.Parent then
+            v549.Part0 = v550
+        end
+    end
+
+    v534 = {}
+    v12.FallenPartsDestroyHeight = -100
+end
+
+local v551 = v100:AddSection({Name = "アンチグラブ"})
+
+v551:AddToggle({Name = "アンチスティッキー", Default = false, Callback = function(v552)
+    if v552 then
+        v465()
+        v22("アンチスティッキー", "ON", 2)
+    else
+        v464()
+        v22("アンチスティッキー", "OFF", 2)
+    end
+end})
+v551:AddToggle({Name = "アンチグラブ", Default = false, Callback = function(v553)
+    if v553 then
+        v487()
+        v22("アンチグラブ", "ON", 2)
+    else
+        v492()
+        v22("アンチグラブ", "OFF", 2)
+    end
+end})
+v551:AddToggle({Name = "アンチグラブNRD", Default = false, Callback = function(v554)
+    if v554 then
+        v496()
+        v22("アンチグラブNRD", "ON", 2)
+    else
+        v499()
+        v22("アンチグラブNRD", "OFF", 2)
+    end
+end})
+
+local v555 = v100:AddSection({Name = "アンチラグ"})
+
+v555:AddToggle({Name = "アンチラグ", Default = false, Callback = function(v556)
+    if v556 then
+        v488()
+        v22("アンチラグ", "ON", 2)
+    else
+        v498()
+        v22("アンチラグ", "OFF", 2)
+    end
+end})
+v555:AddToggle({Name = "オートアンチラグ", Default = false, Callback = function(v557)
+    if v557 then
+        v468()
+        v22("オートアンチラグ", "ON", 2)
+    else
+        v469()
+        v22("オートアンチラグ", "OFF", 2)
+    end
+end})
+
+local v558 = v100:AddSection({Name = "アンチキック"})
+
+v558:AddToggle({Name = "アンチキック（手裏剣）", Default = false, Callback = function(v559)
+    if v559 then
+        v514()
+        v22("アンチキック（手裏剣）", "ON", 2)
+    else
+        v533()
+        v22("アンチキック（手裏剣）", "OFF", 2)
+    end
+end})
+v558:AddToggle({Name = "アンチキック（ジョイント破壊）", Default = false, Callback = function(v560)
+    if v560 then
+        v536()
+        v22("アンチキック（ジョイント破壊）", "ON", 2)
+    else
+        v548()
+        v22("アンチキック（ジョイント破壊）", "OFF", 2)
+    end
+end})
+v558:AddToggle({Name = "アンチキックグラブ", Default = false, Callback = function(v561)
+    if v561 then
+        v508()
+        v22("アンチキックグラブ", "ON", 2)
+    else
+        v470()
+        v22("アンチキックグラブ", "OFF", 2)
+    end
+end})
+
+local v562 = v105:AddSection({Name = "テレポート"})
+local v563 = v105:AddSection({Name = "おもちゃスポーン"})
+getfenv().gui2 = Instance.new("ScreenGui")
+getfenv().gui2.ResetOnSpawn = false
+getfenv().gui2.Name = "CAG2"
+
+if v7.TouchEnabled then
+    getfenv().gui2.Parent = v21
+end
+
+getfenv().imageButtonTeleport = Instance.new("ImageButton")
+local v564 = getfenv().imageButtonTeleport
+v461 = UDim2.new(0, 70, 0, 70)
+v564.Size = v461
+local v565 = getfenv().imageButtonTeleport
+v461 = UDim2.new(1, -267, 1, -90)
+v565.Position = v461
+getfenv().imageButtonTeleport.Image = "rbxassetid://97166444"
+getfenv().imageButtonTeleport.BackgroundTransparency = 1
+getfenv().imageButtonTeleport.ImageTransparency = 0.2
+local v566 = getfenv().imageButtonTeleport
+v461 = Color3.fromRGB(142, 142, 142)
+v566.ImageColor3 = v461
+getfenv().imageButtonTeleport.Visible = false
+getfenv().imageButtonTeleport.Active = false
+getfenv().imageButtonTeleport.Parent = getfenv().gui2
+getfenv().imageTLabel = Instance.new("ImageLabel")
+local v567 = getfenv().imageTLabel
+v567.Size = UDim2.new(1, 0, 1, 0)
+getfenv().imageTLabel.Image = "rbxassetid://6723742952"
+getfenv().imageTLabel.BackgroundTransparency = 1
+local v568 = getfenv().imageTLabel
+v568.Parent = getfenv().imageButtonTeleport
+local v569 = v7
+
+getfenv().imageButtonTeleport.InputBegan:Connect(function(v570, v571)
+    if not v571 and (v569.TouchEnabled and v570.UserInputType == Enum.UserInputType.Touch) then
+        v89()
+    end
+end)
+v562:AddToggle({Name = "テレポート (Z)", Default = false, Callback = function(v572)
+    getfenv().imageButtonTeleport.Visible = v572
+    getfenv().imageButtonTeleport.Active = v572
+
+    if v572 then
+        v15:BindAction("テレポート(Z)", v90, false, Enum.KeyCode.Z)
+    else
+        v15:UnbindAction("テレポート(Z)")
+    end
+end, Save = true, Flag = "teleportbind_toggle"})
+
+_G.SelectedToy = "PalletLightBrown"
+
+v563:AddDropdown({Name = "おもちゃ選択", Default = "Pallet", Options = {"Pallet", "BombMissile"}, Callback = function(v573)
+    if v573 == "Pallet" then
+        _G.SelectedToy = "PalletLightBrown"
+    else
+        _G.SelectedToy = v573
+    end
+end, Save = true, Flag = "selecttoy_dropdown"})
+v563:AddToggle({Name = "おもちゃスポーン (TAB)", Default = false, Callback = function(v574)
+    if v574 then
+        v15:BindAction("おもちゃスポーン (TAB)", v74, false, Enum.KeyCode.Tab)
+        v15:SetImage("おもちゃスポーン (TAB)", "rbxassetid://6723742952")
+        v15:SetPosition("おもちゃスポーン (TAB)", UDim2.new(1, -367, 1, -90))
+        local v575 = v15:GetButton("おもちゃスポーン (TAB)")
+
+        if v575 then
+            v575.Size = UDim2.new(0, 70, 0, 70)
+        end
+    else
+        v15:UnbindAction("おもちゃスポーン (TAB)")
+    end
+end, Save = true, Flag = "spawntoy_toggle"})
+
+local function v576(v577)
+    local v578
+    v578 = v577:WaitForChild("HumanoidRootPart", 5)
+    local v579 = v578
+    v578 = v577:WaitForChild("Humanoid", 5)
+    local v580 = v578
+
+    if not v579 or not v580 then
+        return 
+    end
+
+    v580.JumpPower = _G.InfiniteJumpPower or 24
+
+    if _G.NoclipToggle then
+        v65()
+    end
+
+    if v463.AntiGrabNRD then
+        task.defer(function()
+            v495(v577)
+        end)
+    end
+end
+
+v20.CharacterAdded:Connect(v576)
+
+if v20.Character then
+    v576(v20.Character)
+end
+
+v7.JumpRequest:Connect(function()
+    if _G.InfiniteJump then
+        local v581 = v20.Character
+
+        if v581 then
+            local v582 = v581:FindFirstChildOfClass("Humanoid")
+
+            if v582 then
+                v582:ChangeState("Jumping")
+            end
+        end
+    end
+end)
+v16.Heartbeat:Connect(function()
+    if _G.SuperSpeed then
+        local v583 = v20.Character
+
+        if v583 then
+            local v584 = v583:FindFirstChild("HumanoidRootPart")
+            local v585 = v583:FindFirstChildOfClass("Humanoid")
+
+            if v584 and v585 then
+                v584.CFrame = v584.CFrame + v585.MoveDirection * v383
+            end
+        end
+    end
+end)
+v12.ChildAdded:Connect(function(v586)
+    local v587
+    local v588 = v586.Name
+
+    if v588 ~= "GrabParts" then
+        return 
+    end
+
+    v588 = v586:FindFirstChild("GrabPart")
+
+    if not v588 then
+        return 
+    end
+
+    local v589 = v588:FindFirstChild("WeldConstraint")
+
+    if not v589 then
+        return 
+    end
+
+    local v590 = v589.Part1
+
+    if not v590 then
+        return 
+    end
+
+    if _G.InvisibleLine then
+        v588 = v34:FireServer()
+    end
+
+    if _G.MasslessGrab then
+        v588 = task.spawn(function()
+            local v591 = v586.DragPart
+            local v592 = v591
+            local v593
+
+            if v591 then
+                v593 = v586.DragPart:FindFirstChild("AlignOrientation")
+                v592 = v593
+            end
+
+            v591 = v592
+            v593 = v586.DragPart and v586.DragPart:FindFirstChild("AlignPosition")
+
+            if not v591 or not v593 then
+                return 
+            end
+
+            while _G.MasslessGrab do
+                v591.MaxTorque = 9999999999999999931398190359470212947659194368
+                v591.Responsiveness = 20099
+                v593.MaxForce = 999999999999999993220948674361627976461708441944064
+                v593.Responsiveness = 20099
+                task.wait(0.245)
+            end
+
+            v591.MaxTorque = 600000
+            v591.Responsiveness = 30
+            v593.MaxForce = 60000
+            v593.Responsiveness = 40
+        end)
+    end
+
+    v588 = _G.NoclipGrab and not v590.Anchored and task.spawn(function()
+        local v594 = v590.Parent
+
+        if not (v594 and v594:IsA("Model")) then
+            return 
+        end
+
+        local v595 = v594:GetDescendants()
+        local v596 = {}
+
+        for v597, v598 in ipairs(v595) do
+            if v598:IsA("BasePart") then
+                v596[v598] = v598.CanCollide
+            end
+        end
+
+        while v586.Parent do
+            for v599, v600 in ipairs(v595) do
+                if v600:IsA("BasePart") then
+                    v600.CanCollide = false
+                end
+            end
+
+            task.wait(0.214)
+        end
+
+        for v601, v602 in ipairs(v595) do
+            if v602:IsA("BasePart") then
+                v602.CanCollide = v596[v602]
+            end
+        end
+    end)
+    v587 = _G.Poison_Grab
+    v588 = v587
+
+    if v587 then
+        v588 = v407 and (v408 and v409)
+    end
+
+    if v588 then
+        v588 = task.spawn(function()
+            local v603 = v590.Parent
+            local v604 = v603
+            local v605
+
+            if v603 then
+                v605 = v590.Parent:FindFirstChildOfClass("Humanoid")
+                v604 = v605
+            end
+
+            if not v604 then
+                return 
+            end
+
+            v604 = v590.Parent:FindFirstChild("Head")
+            v605 = v604
+
+            if not v604 then
+                return 
+            end
+
+            while true do
+                if v586.Parent and _G.Poison_Grab then
+                    v407.CFrame = v605.CFrame
+                    v408.CFrame = v605.CFrame
+                    v409.CFrame = v605.CFrame
+                    task.wait()
+                    v407.Position = Vector3.new(0, -50, 0)
+                    v408.Position = Vector3.new(0, -50, 0)
+                    v409.Position = Vector3.new(0, -50, 0)
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+
+    if _G.Death_Grab then
+        v588 = task.spawn(function()
+            local v606 = v590.Parent
+            local v607 = v606 and v590.Parent:FindFirstChildOfClass("Humanoid")
+            v606 = v607
+
+            if not v607 then
+                return 
+            end
+
+            while true do
+                if v590.Parent and _G.Death_Grab then
+                    if v81(v590) then
+                        v606.BreakJointsOnDeath = false
+                        v606:ChangeState(Enum.HumanoidStateType.Dead)
+                        v606.Jump = true
+                        v606.Sit = false
+                        v35:FireServer(v590)
+                    end
+
+                    task.wait()
+                    continue
+                end
+
+                break
+            end
+        end)
+    end
+
+    v588 = _G.PerspectiveGrab and not v590.Anchored and task.spawn(function()
+        local v608 = v78()
+        local v609 = v608
+
+        if not v608 then
+            return 
+        end
+
+        local v610 = v609:FindFirstChildOfClass("Humanoid")
+        local v611 = v609:FindFirstChild("HumanoidRootPart")
+
+        if not (v610 and v611) then
+            return 
+        end
+
+        local v612 = v611.CFrame
+        v453(true)
+        v608 = Instance.new("Part", v12)
+        local v613 = v608
+        v608.Anchored = true
+        v613.CanCollide = false
+        v613.Transparency = 1
+        v613.CanQuery = false
+        v613.Size = Vector3.new()
+        v613.CFrame = v12.CurrentCamera.CFrame
+        local v614 = v12.CurrentCamera
+        v614.CameraType = Enum.CameraType.Follow
+        v12.CurrentCamera.CameraSubject = v613
+        v608 = v16.Heartbeat:Connect(function(v615)
+            local v616 = v610.MoveDirection * (v451 * v615)
+            local v617 = v12.CurrentCamera.CFrame
+            local v618 = v613.CFrame:ToObjectSpace(v617).Position
+            local v619 = v617 * CFrame.new(- v618.X, - v618.Y, - v618.Z + 1)
+            local v620 = v619.Position
+            local v621 = v613.CFrame.Position
+            local v622 = CFrame.new(v620, Vector3.new(v621.X, v620.Y, v621.Z)):VectorToObjectSpace(v616)
+            v613.CFrame = CFrame.new(v621) * (v619 - v620) * CFrame.new(v622)
+            v611.CFrame = CFrame.new(527, 123, -376)
+        end)
+        local v623 = v608
+
+        while v586.Parent do
+            task.wait()
+        end
+
+        v453(false)
+        v623:Disconnect()
+        local v624 = v12.CurrentCamera
+        v624.CameraType = Enum.CameraType.Custom
+        v12.CurrentCamera.CameraSubject = v610
+        v613:Destroy()
+        v611.CFrame = v612
+    end)
+end)
+v12.DescendantAdded:Connect(function(v625)
+    if v625.Name == "PartOwner" and (v625.Parent and v625.Parent.Name == "Head") then
+        local v626 = v625.Parent.Parent
+
+        if v626 then
+            local v627 = v626:FindFirstChild("HumanoidRootPart")
+
+            if v627 then
+                for v628, v629 in ipairs({"KickAuraP", "KickAuraP1", "SkyVelocity"}) do
+                    if v627:FindFirstChild(v629) then
+                        v627[v629]:Destroy()
+                    end
+                end
+            end
+        end
+    end
+
+    if v625.Name == "TimeRemainingNum" and (v625.Parent and v625.Parent.Value == v20.Name) then
+        _G.RemainingTimeInHouse = v625
+    end
+end)
+v28.Changed:Connect(function()
+    if v28.Value and _G.AntiGrab then
+        local v630 = (v20.Character or v20.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+        task.spawn(function()
+            while v28.Value do
+                v630.Velocity = Vector3.zero
+                v630.Anchored = true
+                pcall(function()
+                    v38:FireServer(v20)
+                end)
+                pcall(function()
+                    v37:FireServer(v630, 0)
+                end)
+                task.wait()
+            end
+
+            v630.Anchored = false
+            v630.Velocity = Vector3.zero
+        end)
+    end
+end)
+
+if v8 and v8.Init then
+    v8:Init()
+end
+
+v22("Ruihub private", "Script by ruicat_467 / ロード完了", 5)
